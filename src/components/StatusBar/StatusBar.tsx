@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Calendar, ZoomIn, ZoomOut, BarChart3, Table, CalendarDays } from 'lucide-react';
+import { Clock, Calendar, ZoomIn, ZoomOut, BarChart3, Table, CalendarDays, CalendarRange } from 'lucide-react';
 import { ViewMode, ZoomLevel } from '../../types/project';
 
 interface StatusBarProps {
@@ -73,6 +73,13 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             title="Visualização da Semana (Minha Semana)"
           >
             <CalendarDays size={14} />
+          </button>
+          <button
+            className={`view-btn ${viewMode === 'month' ? 'active' : ''}`}
+            onClick={() => setViewMode('month')}
+            title="Visualização do Mês"
+          >
+            <CalendarRange size={14} />
           </button>
           <button
             className={`view-btn ${viewMode === 'taskSheet' ? 'active' : ''}`}

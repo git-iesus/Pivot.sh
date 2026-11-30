@@ -120,6 +120,7 @@ export type ViewMode =
   | 'networkDiagram'
   | 'resourceSheet'
   | 'week'
+  | 'month'
   | 'nexo'
   | 'drafts'
   | 'scrumble';

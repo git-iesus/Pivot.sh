@@ -20,6 +20,7 @@ import {
   Grid,
   BarChart3,
   CalendarDays,
+  CalendarRange,
   Cloud,
   Check,
   Loader2,
@@ -372,6 +373,14 @@ export const Ribbon: React.FC<RibbonProps> = ({
                   <CalendarDays size={26} className="tool-icon success-color" />
                   <span>Minha Semana</span>
                 </button>
+                <button
+                  className={`large-tool-btn ${viewMode === 'month' ? 'selected' : ''}`}
+                  onClick={() => setViewMode('month')}
+                  title="Visualização do Mês (Panorama Mensal e Volume Diário)"
+                >
+                  <CalendarRange size={26} className="tool-icon primary-color" />
+                  <span>Visualização do Mês</span>
+                </button>
               </div>
               <div className="group-label">Exibição</div>
             </div>
@@ -518,6 +527,14 @@ export const Ribbon: React.FC<RibbonProps> = ({
                 >
                   <CalendarDays size={24} className="tool-icon success-color" />
                   <span>Minha Semana</span>
+                </button>
+                <button
+                  className={`large-tool-btn ${viewMode === 'month' ? 'selected' : ''}`}
+                  onClick={() => setViewMode('month')}
+                  title="Visualização do Mês (Panorama Mensal e Volume Diário)"
+                >
+                  <CalendarRange size={24} className="tool-icon primary-color" />
+                  <span>Visualização do Mês</span>
                 </button>
               </div>
               <div className="group-label">Modos de Exibição</div>
