@@ -1623,20 +1623,6 @@ export const NexoPlugin: React.FC<NexoPluginProps> = ({
                 <div className="nexo-schedule-mode-options">
                   <button
                     type="button"
-                    className={`nexo-mode-option-btn ${scheduleDirection === 'backward' ? 'active backward' : ''}`}
-                    onClick={() => handleChangeNexoScheduleDirection('backward')}
-                  >
-                    <ArrowLeft size={15} />
-                    <div>
-                      <strong>A partir da Data de Término (Reverso - Backward / ALAP)</strong>
-                      <span>
-                        Trava a Data Limite do Ponto B e puxa todas as entregas de trás para frente respeitando durações e gargalos de múltiplas dependentes.
-                      </span>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
                     className={`nexo-mode-option-btn ${scheduleDirection === 'forward' ? 'active forward' : ''}`}
                     onClick={() => handleChangeNexoScheduleDirection('forward')}
                   >
@@ -1645,6 +1631,20 @@ export const NexoPlugin: React.FC<NexoPluginProps> = ({
                       <strong>A partir da Data de Início (Padrão - Forward / ASAP)</strong>
                       <span>
                         Define a data inicial do projeto e empurra os Milestones para a frente conforme suas predecessoras.
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`nexo-mode-option-btn ${scheduleDirection === 'backward' ? 'active backward' : ''}`}
+                    onClick={() => handleChangeNexoScheduleDirection('backward')}
+                  >
+                    <ArrowLeft size={15} />
+                    <div>
+                      <strong>A partir da Data de Término (Reverso - Backward / ALAP)</strong>
+                      <span>
+                        Trava a Data Limite do Ponto B e puxa todas as entregas de trás para frente respeitando durações e gargalos de múltiplas dependentes.
                       </span>
                     </div>
                   </button>
