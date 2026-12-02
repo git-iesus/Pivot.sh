@@ -326,18 +326,6 @@ export const Ribbon: React.FC<RibbonProps> = ({
           Nexo
         </button>
         <button
-          className={`ribbon-tab drafts-ribbon-tab ${effectiveTab === 'drafts' ? 'active' : ''}`}
-          onClick={() => {
-            setActiveTab('drafts');
-            setViewMode('drafts');
-          }}
-          title="Abrir Plugin Drafts — Quadro Branco Interativo de Ideias"
-        >
-          <PenTool size={13} style={{ marginRight: 5, verticalAlign: '-2px' }} />
-          Drafts
-        </button>
-
-        <button
           className={`ribbon-tab scrumble-ribbon-tab ${effectiveTab === 'scrumble' ? 'active' : ''}`}
           onClick={() => {
             setActiveTab('scrumble');
@@ -347,6 +335,18 @@ export const Ribbon: React.FC<RibbonProps> = ({
         >
           <Zap size={13} style={{ marginRight: 5, verticalAlign: '-2px' }} />
           Scrumble
+        </button>
+
+        <button
+          className={`ribbon-tab drafts-ribbon-tab ${effectiveTab === 'drafts' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveTab('drafts');
+            setViewMode('drafts');
+          }}
+          title="Abrir Plugin Drafts — Quadro Branco Interativo de Ideias"
+        >
+          <PenTool size={13} style={{ marginRight: 5, verticalAlign: '-2px' }} />
+          Drafts
         </button>
       </div>
 
