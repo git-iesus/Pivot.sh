@@ -138,7 +138,7 @@ export const App: React.FC = () => {
   const [checkedTaskIds, setCheckedTaskIds] = useState<string[]>([]);
   const lastCheckedTaskIdRef = useRef<string | null>(null);
   const [currentTab, setCurrentTab] = useState<string>('tarefa');
-  const [viewMode, setViewMode] = useState<ViewMode>('week');
+  const [viewMode, setViewMode] = useState<ViewMode>('month');
   const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('days');
   const [showCriticalPath, setShowCriticalPath] = useState<boolean>(true);
   const [showGridLines, setShowGridLines] = useState<boolean>(true);
