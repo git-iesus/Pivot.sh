@@ -8797,6 +8797,69 @@ input, select, button {
   color: #ffffff;
 }
 
+.exception-subproject-pill.all-pill {
+  border-color: #93b4d8;
+  background: #f0f6fc;
+  color: #0E2841;
+}
+
+.exception-subproject-pill.all-pill:hover {
+  border-color: #0E2841;
+  background: #e1edf9;
+}
+
+.exception-subproject-pill.all-pill.active {
+  background: #0E2841;
+  border-color: #0E2841;
+  color: #ffffff;
+}
+
+.exception-scope-cell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exception-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.exception-scope-badge.all {
+  background: #e6eef6;
+  color: #0E2841;
+  border: 1px solid #bfd3e8;
+}
+
+.exception-scope-badge.partial {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.exception-promote-btn {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0E2841;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.exception-promote-btn:hover {
+  background: #0E2841;
+  border-color: #0E2841;
+  color: #ffffff;
+}
+
 .subproject-exceptions-inline-box {
   margin-top: 12px;
   padding-top: 12px;

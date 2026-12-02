@@ -583,6 +583,17 @@ export const App: React.FC = () => {
     showToast('Datas de Exceção do Subprojeto atualizadas!');
   };
 
+  const handleBatchUpdateSubprojectExceptions = (
+    updater: (subprojectId: string, current: CalendarException[]) => CalendarException[],
+    toastMsg?: string
+  ) => {
+    const updatedTasks = scheduledTasks.map((t) =>
+      t.isSummary ? { ...t, exceptions: updater(t.id, t.exceptions || []) } : t
+    );
+    pushTaskState(updatedTasks);
+    showToast(toastMsg || 'Datas de Exceção atualizadas em todos os Subprojetos!');
+  };
+
   // Ações de Linha de Base (Teórico vs. Prático)
   const effectiveSelectedTaskIds = useMemo(() => {
     if (checkedTaskIds.length > 0) return checkedTaskIds;
@@ -1658,10 +1669,18 @@ export const App: React.FC = () => {
         onSetProgress={handleSetProgress}
         onSetTaskMode={handleSetTaskMode}
         onOpenExceptionsModal={() => setIsExceptionsModalOpen(true)}
-        exceptionsCount={scheduledTasks.reduce(
-          (acc, t) => acc + (t.isSummary ? (t.exceptions?.length || 0) : 0),
-          0
-        )}
+        exceptionsCount={(() => {
+          const seen = new Set<string>();
+          scheduledTasks.forEach((t) => {
+            if (!t.isSummary || !t.exceptions) return;
+            t.exceptions.forEach((ex) => {
+              const normEnd = ex.endDate && ex.endDate >= ex.date ? ex.endDate : ex.date;
+              const key = `${ex.date}|${normEnd}|${(ex.name || '').trim().toLowerCase()}|${ex.type}|${ex.isWorkingDay ? '1' : '0'}`;
+              seen.add(key);
+            });
+          });
+          return seen.size;
+        })()}
         onOpenResourceSheet={() => setIsResourceModalOpen(true)}
         onOpenCostReport={() => setIsCostReportOpen(true)}
         selectedTaskId={selectedTaskId}
@@ -2031,6 +2050,7 @@ export const App: React.FC = () => {
         tasks={scheduledTasks}
         selectedTaskId={selectedTaskId}
         onUpdateSubprojectExceptions={handleUpdateSubprojectExceptions}
+        onBatchUpdateSubprojectExceptions={handleBatchUpdateSubprojectExceptions}
         defaultDate={selectedTaskObj?.startDate || metadata.startDate || '2026-10-16'}
       />
 
