@@ -21,6 +21,7 @@ import {
   Paperclip,
   Zap,
   Snowflake,
+  StickyNote,
 } from 'lucide-react';
 import {
   formatDatePTBR,
@@ -120,6 +121,15 @@ const DEFAULT_COL_WIDTHS: ColumnWidths = {
   cost: 95,
   progress: 90,
 };
+
+function getNotesPlainText(notes?: string): string {
+  if (!notes) return '';
+  return notes
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export const TaskSheet: React.FC<TaskSheetProps> = ({
   tasks,
@@ -475,6 +485,7 @@ export const TaskSheet: React.FC<TaskSheetProps> = ({
           const hasCustomSubprojectCalendar = Boolean(
             task.isSummary && task.activeWeekDays && task.activeWeekDays.length > 0
           );
+          const notesPlainText = getNotesPlainText(task.notes);
 
           return (
             <div
@@ -742,6 +753,19 @@ export const TaskSheet: React.FC<TaskSheetProps> = ({
                         <span>
                           {task.subTasks.filter((s) => s.done).length}/{task.subTasks.length}
                         </span>
+                      </span>
+                    )}
+                    {notesPlainText.length > 0 && (
+                      <span
+                        className="notes-indicator-badge"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectTask(task.id);
+                          onOpenTaskDetail(task.id);
+                        }}
+                        title={`Anotações: ${notesPlainText.length > 140 ? `${notesPlainText.slice(0, 140)}…` : notesPlainText} — Clique para abrir`}
+                      >
+                        <StickyNote size={11} className="notes-indicator-icon" />
                       </span>
                     )}
                     {task.attachments && task.attachments.length > 0 && (
