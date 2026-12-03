@@ -43,6 +43,7 @@ import { CalendarExceptionsModal } from './components/CalendarExceptions/Calenda
 import { BaselineModal } from './components/Baseline/BaselineModal';
 import { WeekView } from './components/WeekView/WeekView';
 import { MonthView } from './components/MonthView/MonthView';
+import { DayView } from './components/DayView/DayView';
 import { NexoPlugin, defaultNexoState } from './components/Nexo/NexoPlugin';
 import {
   DraftsPlugin,
@@ -1924,6 +1925,58 @@ export const App: React.FC = () => {
                 selectedTaskId={selectedTaskId}
                 onSelectTask={setSelectedTaskId}
                 onOpenTaskDetail={(id) => setSelectedDetailTaskId(id)}
+              />
+            </div>
+          </>
+        ) : viewMode === 'day' ? (
+          <>
+            {splitWidth > 0 && (
+              <div className="sheet-pane" style={{ width: `${splitWidth}px` }}>
+                <TaskSheet
+                  tasks={scheduledTasks}
+                  resources={resources}
+                  activeWeekDays={metadata.activeWeekDays || [1, 2, 3, 4, 5]}
+                  exceptions={metadata.exceptions || []}
+                  selectedTaskId={selectedTaskId}
+                  checkedTaskIds={checkedTaskIds}
+                  onSelectTask={setSelectedTaskId}
+                  onToggleCheckTask={handleToggleCheckTask}
+                  onSelectAllTasks={handleSelectAllTasks}
+                  onClearCheckedTasks={handleClearCheckedTasks}
+                  onBulkDeleteTasks={handleDeleteSelected}
+                  onBulkSetProgress={handleSetProgress}
+                  onBulkIndentTasks={handleIndentTask}
+                  onBulkOutdentTasks={handleOutdentTask}
+                  onBulkLinkTasks={handleLinkTasks}
+                  onBulkUnlinkTasks={handleUnlinkTasks}
+                  onUpdateTask={handleUpdateTask}
+                  onToggleCollapse={(id) => {
+                    const t = scheduledTasks.find((item) => item.id === id);
+                    if (t) handleUpdateTask(id, { collapsed: !t.collapsed });
+                  }}
+                  onAddTask={handleAddTask}
+                  onOpenTaskDetail={(id) => setSelectedDetailTaskId(id)}
+                  onOpenSubprojectInScrumble={handleOpenSubprojectInScrumble}
+                  rowHeights={rowHeights}
+                  onUpdateRowHeight={handleUpdateRowHeight}
+                  scrollTop={0}
+                  onScroll={() => {}}
+                  scrollRef={taskSheetScrollRef}
+                />
+              </div>
+            )}
+
+            {renderSplitterQuickSnap()}
+
+            <div className="gantt-pane">
+              <DayView
+                tasks={scheduledTasks}
+                activeWeekDays={metadata.activeWeekDays || [1, 2, 3, 4, 5]}
+                exceptions={metadata.exceptions || []}
+                selectedTaskId={selectedTaskId}
+                onSelectTask={setSelectedTaskId}
+                onOpenTaskDetail={(id) => setSelectedDetailTaskId(id)}
+                onUpdateTask={handleUpdateTask}
               />
             </div>
           </>

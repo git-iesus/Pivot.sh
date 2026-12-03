@@ -366,6 +366,14 @@ export const Ribbon: React.FC<RibbonProps> = ({
                   <span>Gráfico de Gantt</span>
                 </button>
                 <button
+                  className={`large-tool-btn ${viewMode === 'day' ? 'selected' : ''}`}
+                  onClick={() => setViewMode('day')}
+                  title="Visualização do Dia (Foco Diário e Execução Clean)"
+                >
+                  <Sun size={26} className="tool-icon warning-color" />
+                  <span>Visualização do Dia</span>
+                </button>
+                <button
                   className={`large-tool-btn ${viewMode === 'week' ? 'selected' : ''}`}
                   onClick={() => setViewMode('week')}
                   title="Visualização da Semana (Minha Semana)"
@@ -519,6 +527,14 @@ export const Ribbon: React.FC<RibbonProps> = ({
                 >
                   <BarChart3 size={24} className="tool-icon primary-color" />
                   <span>Gráfico de Gantt</span>
+                </button>
+                <button
+                  className={`large-tool-btn ${viewMode === 'day' ? 'selected' : ''}`}
+                  onClick={() => setViewMode('day')}
+                  title="Visualização do Dia (Foco Diário e Execução Clean)"
+                >
+                  <Sun size={24} className="tool-icon warning-color" />
+                  <span>Visualização do Dia</span>
                 </button>
                 <button
                   className={`large-tool-btn ${viewMode === 'week' ? 'selected' : ''}`}

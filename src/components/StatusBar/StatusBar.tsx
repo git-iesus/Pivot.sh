@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Calendar, ZoomIn, ZoomOut, BarChart3, Table, CalendarDays, CalendarRange } from 'lucide-react';
+import { Clock, Calendar, ZoomIn, ZoomOut, BarChart3, Table, CalendarDays, CalendarRange, Sun } from 'lucide-react';
 import { ViewMode, ZoomLevel } from '../../types/project';
 
 interface StatusBarProps {
@@ -66,6 +66,13 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             title="Gráfico de Gantt"
           >
             <BarChart3 size={14} />
+          </button>
+          <button
+            className={`view-btn ${viewMode === 'day' ? 'active' : ''}`}
+            onClick={() => setViewMode('day')}
+            title="Visualização do Dia (Foco & Execução)"
+          >
+            <Sun size={14} />
           </button>
           <button
             className={`view-btn ${viewMode === 'week' ? 'active' : ''}`}

@@ -119,6 +119,7 @@ export type ViewMode =
   | 'taskSheet'
   | 'networkDiagram'
   | 'resourceSheet'
+  | 'day'
   | 'week'
   | 'month'
   | 'nexo'
