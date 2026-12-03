@@ -828,20 +828,6 @@ export const DayView: React.FC<DayViewProps> = ({
 
                 {/* Barra de Ações Diretas de Execução */}
                 <div className="day-focus-footer">
-                  <div className="day-focus-progress-quick">
-                    <span>Progresso:</span>
-                    {[25, 50, 75].map((pct) => (
-                      <button
-                        key={pct}
-                        type="button"
-                        className={`day-pct-btn ${focusEntry.task.progress === pct ? 'active' : ''}`}
-                        onClick={() => onUpdateTask(focusEntry.task.id, { progress: pct })}
-                      >
-                        {pct}%
-                      </button>
-                    ))}
-                  </div>
-
                   <div className="day-focus-cta-group">
                     <button
                       type="button"
